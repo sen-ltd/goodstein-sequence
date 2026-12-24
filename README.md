@@ -111,3 +111,10 @@ TypeScript files in `tools/` run directly in Node 23.6 or later.
 ## License
 
 MIT
+
+<!-- sen-publish:links -->
+## Links
+
+- 🌐 Demo: https://sen.ltd/portfolio/goodstein-sequence/
+- 📝 記事: https://qiita.com/sen-ltd/items/d771412488d9c959574b
+<!-- /sen-publish:links -->
