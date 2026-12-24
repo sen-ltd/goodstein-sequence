@@ -1,0 +1,9 @@
+# A266203 (b-file synthesized from sequence entry)
+0 0
+1 1
+2 3
+3 5
+4 21
+5 61
+6 381
+7 2045

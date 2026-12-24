@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Goodstein sequences: the last digits of lengths nobody can write down</title>
+    <meta
+      name="description"
+      content="Goodstein sequences always end, but the one starting at 5 already runs longer than any tower of exponents you could write out. This page gives the last two digits of the length for any start, and 50 digits for starts 4 to 15."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141518'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%23338ced'%3Eω%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Goodstein sequences <span>how does the length end?</span></h1>
+        <p class="sub">
+          Write a number in base 2, exponents included. Turn every 2 into a 3 and subtract 1. Then turn every 3 into a 4 and subtract 1,
+          and so on. The numbers explode, yet the sequence <b>always gets back to 0</b>. Starting at 4 this takes a number of terms
+          with <b>121,210,695 digits</b>. Starting at 5, even the number of digits is out of reach.
+        </p>
+        <p class="sub" id="lede"></p>
+      </header>
+
+      <div id="wrap">
+        <div class="stage">
+          <h3>last two digits <span class="dim">— for any start from 4 up</span></h3>
+          <div class="panel">
+            <div class="controls">
+              <input id="m" value="100" spellcheck="false" inputmode="numeric" aria-label="starting number, 4 or more" />
+              <button id="go" class="primary">Show</button>
+              <span class="chips" id="picks"></span>
+            </div>
+            <div id="two"></div>
+          </div>
+
+          <h3>the sequence itself <span class="dim">— same start, first terms</span></h3>
+          <div class="panel"><div class="scroll"><table id="terms" class="traj"></table></div></div>
+
+          <h3>last 50 digits <span class="dim">— starts 4 to 15</span></h3>
+          <div class="panel">
+            <table id="tails"></table>
+            <div class="controls live">
+              <label class="sel">start
+                <select id="lm"><option>4</option><option selected>5</option></select>
+              </label>
+              <label class="sel">last
+                <select id="nd"><option>50</option><option selected>100</option><option>200</option><option>300</option></select>
+                digits
+              </label>
+              <button id="live" class="primary">Compute here</button>
+              <span class="small dim" id="liveNote"></span>
+            </div>
+            <div class="eq" id="liveOut"></div>
+          </div>
+        </div>
+
+        <div class="side">
+          <h3>the rule</h3>
+          <div class="panel" id="rule"></div>
+          <h3>how often each ending occurs <span class="dim">— starts 4 to 65,535</span></h3>
+          <div class="panel"><div id="freq"></div></div>
+          <h3>rechecked <span class="dim">— OEIS, Wikipedia, own runs</span></h3>
+          <div class="panel"><div id="checks" class="scroll"></div></div>
+        </div>
+      </div>
+
+      <footer>
+        Source and data:
+        <a href="https://github.com/sen-ltd/goodstein-sequence">github.com/sen-ltd/goodstein-sequence</a> · MIT · SEN LLC
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
